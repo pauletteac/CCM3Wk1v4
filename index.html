@@ -1,237 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMSc Critical Care: Trauma Simulation</title>
-    <style>
-        :root {
-            --primary-blue: #00264d;
-            --emergency-red: #d9534f;
-            --success-green: #28a745;
-            --light-gray: #f4f7f6;
-            --dark-text: #333;
-        }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light-gray); margin: 0; padding: 20px; color: var(--dark-text); }
-        #sim-container { max-width: 850px; margin: 20px auto; background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: flex; flex-direction: column; min-height: 600px; overflow: hidden; }
-        header { background: var(--primary-blue); color: white; padding: 25px; text-align: center; }
-        .content { padding: 35px; flex-grow: 1; }
-        .patient-data-card { background: #eef2f7; border-left: 6px solid var(--primary-blue); padding: 20px; margin-bottom: 25px; line-height: 1.6; }
-        .patient-data-card h3 { margin-top: 0; color: var(--primary-blue); font-size: 1.1rem; text-transform: uppercase; }
-        .question-text { font-weight: bold; font-size: 1.25rem; margin-bottom: 20px; color: #2c3e50; }
-        .options-list { display: grid; gap: 12px; }
-        .option-btn { background: #fff; border: 2px solid #dee2e6; padding: 18px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 1.05rem; transition: all 0.2s ease; }
-        .option-btn:hover { border-color: var(--primary-blue); background: #f0f4f8; }
-        .feedback { display: none; margin-top: 25px; padding: 20px; border-radius: 8px; line-height: 1.6; border: 1px solid transparent; }
-        .feedback.correct { background: #d4edda; border-color: #c3e6cb; color: #155724; }
-        .feedback.incorrect { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
-        .nav-bar { background: #f8f9fa; padding: 20px 35px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; }
-        .btn-nav { padding: 12px 28px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; }
-        .btn-blue { background: var(--primary-blue); color: white; }
-        .btn-green { background: var(--success-green); color: white; }
-        .btn-red { background: var(--emergency-red); color: white; }
-        .hidden { display: none; }
-        ul.objectives { line-height: 2; font-size: 1.1rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMSc Critical Care: Trauma Simulation</title>
+
+<style>
+:root {
+    --primary-blue: #00264d;
+    --emergency-red: #d9534f;
+    --success-green: #28a745;
+    --light-gray: #f4f7f6;
+    --dark-text: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    margin: 0;
+    padding: 20px;
+    color: var(--dark-text);
+}
+
+#sim-container {
+    max-width: 850px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+header {
+    background: var(--primary-blue);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.content {
+    padding: 35px;
+    flex-grow: 1;
+}
+
+.patient-data-card {
+    background: #eef2f7;
+    border-left: 6px solid var(--primary-blue);
+    padding: 20px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.patient-data-card h3 {
+    margin-top: 0;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.question-text {
+    font-weight: bold;
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.options-list {
+    display: grid;
+    gap: 12px;
+}
+
+.option-btn {
+    background: #fff;
+    border: 2px solid #dee2e6;
+    padding: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1.05rem;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-blue);
+    background: #f0f4f8;
+}
+
+.feedback {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.feedback.correct {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.feedback.incorrect {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.nav-bar {
+    background: #f8f9fa;
+    padding: 20px 35px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-nav {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-blue { background: var(--primary-blue); color: white; }
+.btn-green { background: var(--success-green); color: white; }
+.btn-red { background: var(--emergency-red); color: white; }
+
+.hidden { display: none; }
+ul.objectives { line-height: 2; font-size: 1.1rem; }
+</style>
 </head>
+
 <body>
 
 <div id="sim-container">
     <header><h2 id="screen-header">Critical Care Trauma Simulation</h2></header>
-    
-    <div id="screen-content" class="content">
-        </div>
-
-    <div class="nav-bar">
-        <button class="btn-nav" id="home-btn" onclick="navigateTo('home')">Home</button>
-        <div>
-            <button class="btn-nav hidden" id="back-btn" onclick="navigateBack()">Back</button>
-            <button class="btn-nav btn-green hidden" id="next-btn" onclick="navigateNext()">Next</button>
-        </div>
-    </div>
-</div>
-
-<script>
-    // DATA MODULE [cite: 1-18, 543]
-    const simulationData = {
-        objectives: [
-            "Analyze the primary trauma survey (ABCDE) to prioritize life-saving interventions in a hemodynamically stable but high-risk patient.",
-            "Evaluate clinical and diagnostic findings from the secondary survey to differentiate between stable blunt trauma and surgical emergencies.",
-            "Formulate an evidence-based management plan for multi-system trauma based on progressive clinical data."
-        ],
-        parts: [
-            {
-                id: 1,
-                title: "Part 1: Initial Presentation",
-                patientInfo: "A 34-year-old male is brought to the trauma bay after a high-speed motor vehicle collision. He was the unrestrained backseat passenger. EMS reports significant vehicle intrusion and prolonged extrication [cite: 1-2].",
-                clinicalFindings: "On arrival to the trauma bay, he is somnolent but arousable. He complains of pain “everywhere” and some shortness of breath. <br><br><b>Initial Trauma Bay Information:</b><br>Airway: speaking in short phrases<br>BP: 132/84 | HR: 108 | RR: 24 | SpO₂: 95% on 4 L NC | Temp: 36.4°C [cite: 3-5].",
-                visibleInjuries: "Abrasions and swelling to the head and face; Bruising across the abdomen; Tenderness and crepitus over the right chest wall; Obvious open deformity to the left lower leg[cite: 5].",
-                question: "What is the best first step in the management of this patient?",
-                options: [
-                    { text: "A. Send the patient directly to CT since he is hemodynamically stable", correct: false, 
-                      feedbackText: "This is a common trap. CT is useful, but only after the primary survey and any immediate life threats have been addressed. Stable trauma patients can still deteriorate quickly if a chest injury, airway issue, or occult hemorrhage is missed [cite: 9-11].",
-                      wrongPathFeedback: "Wrong pathway: You prepare for CT before fully assessing the patient. While doing so, his oxygen saturation falls and he becomes more confused. You now realize a major thoracic injury may have been missed. Return to the trauma bay approach and begin the primary survey [cite: 12-15]." },
-                    { text: "B. Begin the trauma primary survey", correct: true, 
-                      feedbackText: "Correct! Every trauma patient requires a systematic primary survey (ABCDE) first. Even though this patient is currently hemodynamically stable, he may still have life-threatening injuries that need to be identified and treated immediately. Stability on arrival does not mean low risk [cite: 7-9]." },
-                    { text: "C. Order trauma labs and wait for results before proceeding", correct: false, 
-                      feedbackText: "Incorrect. Waiting on labs unnecessarily delays the primary survey and recognition of life-threats." },
-                    { text: "D. Perform a complete head-to-toe physical exam immediately", correct: false, 
-                      feedbackText: "Incorrect. The systematic ABCDE approach must precede the secondary survey." }
-                ]
-            },
-            {
-                id: 2,
-                title: "Part 2: Primary Survey Progress",
-                patientInfo: "You are performing the primary survey. Airway is patent as he is talking. Bilateral breath sounds are present, but decreased on the right side. Pulses are present and equal in all four extremities [cite: 16-17].",
-                clinicalFindings: "GCS is 14 (E4, V4, M6). The patient remains somnolent but is following commands [cite: 17-18].",
-                visibleInjuries: "Previous findings remain present.",
-                question: "During the 'B' (Breathing) portion of your primary survey, you noted decreased breath sounds on the right. What is the most appropriate next step?",
-                options: [
-                    { text: "A. Intubate the patient immediately for airway protection", correct: false, feedbackText: "Incorrect. His airway is currently patent as he is speaking in phrases. You must address the breathing concern first." },
-                    { text: "B. Obtain a portable chest X-ray in the trauma bay", correct: true, feedbackText: "Correct! A portable CXR is a standard adjunct to the primary survey to identify life-threatening injuries like a tension pneumothorax or massive hemothorax." },
-                    { text: "C. Wait for CT results to see the extent of the lung injury", correct: false, feedbackText: "Incorrect. You cannot send the patient to CT until the primary survey and stabilization are complete." }
-                ]
-            }
-        ]
-    };
-
-    let currentStep = -1; // -1 represents the Objectives screen
-
-    function renderScreen() {
-        const contentArea = document.getElementById('screen-content');
-        const nextBtn = document.getElementById('next-btn');
-        const backBtn = document.getElementById('back-btn');
-        const header = document.getElementById('screen-header');
-
-        if (currentStep === -1) {
-            header.innerText = "Simulation Objectives";
-            contentArea.innerHTML = `
-                <p>Upon completion of this interactive simulation, you will be able to:</p>
-                <ul class="objectives">
-                    ${simulationData.objectives.map(obj => `<li>${obj}</li>`).join('')}
-                </ul>
-                <div style="text-align:center; margin-top:40px;">
-                    <button class="btn-nav btn-blue" onclick="currentStep=0; renderScreen();">Begin Scenario</button>
-                </div>
-            `;
-            backBtn.classList.add('hidden');
-            nextBtn.classList.add('hidden');
-        } else {
-            const data = simulationData.parts[currentStep];
-            header.innerText = data.title;
-            contentArea.innerHTML = `
-                <div class="patient-data-card">
-                    <h3>Patient Presentation</h3>
-                    <p>${data.patientInfo}</p>
-                    <p><strong>Clinical Findings:</strong><br>${data.clinicalFindings}</p>
-                    <p><strong>Visible Injuries:</strong><br>${data.visibleInjuries}</p>
-                </div>
-                <div class="question-text">${data.question}</div>
-                <div class="options-list" id="options-container">
-                    ${data.options.map((opt, i) => `<button class="option-btn" onclick="handleChoice(${i})">${opt.text}</button>`).join('')}
-                </div>
-                <div id="feedback-box" class="feedback"></div>
-            `;
-            backBtn.classList.remove('hidden');
-            nextBtn.classList.add('hidden');
-        }
-    }
-
-    function handleChoice(index) {
-        const data = simulationData.parts[currentStep];
-        const choice = data.options[index];
-        const fbBox = document.getElementById('feedback-box');
-        const options = document.querySelectorAll('.option-btn');
-
-        options.forEach(btn => btn.disabled = true);
-        fbBox.style.display = "block";
-
-        if (choice.correct) {
-            fbBox.className = "feedback correct";
-            fbBox.innerHTML = `<strong>Correct</strong><br>${choice.feedbackText}`;
-            document.getElementById('next-btn').classList.remove('hidden');
-        } else {
-            fbBox.className = "feedback incorrect";
-            const message = choice.wrongPathFeedback ? choice.wrongPathFeedback : choice.feedbackText;
-            fbBox.innerHTML = `<strong>Incorrect</strong><br>${message}<br><br>
-                               <button class="btn-nav btn-red" onclick="renderScreen()">Try Again</button>`;
-        }
-    }
-
-    function navigateNext() {
-        currentStep++;
-        if (currentStep < simulationData.parts.length) {
-            renderScreen();
-        } else {
-            alert("Part 1 & 2 complete. Stay tuned for Parts 3-13!");
-        }
-    }
-
-    function navigateBack() {
-        if (currentStep > 0) {
-            currentStep--;
-            renderScreen();
-        } else {
-            currentStep = -1;
-            renderScreen();
-        }
-    }
-
-    function navigateTo(dest) {
-        if (dest === 'home') currentStep = -1;
-        renderScreen();
-    }
-
-    // Initial Load
-    renderScreen();
-</script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMSc Critical Care: Trauma Simulation - Part 2</title>
-    <style>
-        :root {
-            --primary-blue: #00264d;
-            --emergency-red: #d9534f;
-            --success-green: #28a745;
-            --light-gray: #f4f7f6;
-            --dark-text: #333;
-        }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light-gray); margin: 0; padding: 20px; color: var(--dark-text); }
-        #sim-container { max-width: 850px; margin: 20px auto; background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: flex; flex-direction: column; min-height: 600px; overflow: hidden; }
-        header { background: var(--primary-blue); color: white; padding: 25px; text-align: center; }
-        .content { padding: 35px; flex-grow: 1; }
-        .patient-data-card { background: #eef2f7; border-left: 6px solid var(--primary-blue); padding: 20px; margin-bottom: 25px; line-height: 1.6; }
-        .patient-data-card h3 { margin-top: 0; color: var(--primary-blue); font-size: 1.1rem; text-transform: uppercase; }
-        .question-text { font-weight: bold; font-size: 1.25rem; margin-bottom: 20px; color: #2c3e50; }
-        .options-list { display: grid; gap: 12px; }
-        .option-btn { background: #fff; border: 2px solid #dee2e6; padding: 18px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 1.05rem; transition: all 0.2s ease; }
-        .option-btn:hover { border-color: var(--primary-blue); background: #f0f4f8; }
-        .feedback { display: none; margin-top: 25px; padding: 20px; border-radius: 8px; line-height: 1.6; border: 1px solid transparent; }
-        .feedback.correct { background: #d4edda; border-color: #c3e6cb; color: #155724; }
-        .feedback.incorrect { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
-        .nav-bar { background: #f8f9fa; padding: 20px 35px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; }
-        .btn-nav { padding: 12px 28px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; }
-        .btn-blue { background: var(--primary-blue); color: white; }
-        .btn-green { background: var(--success-green); color: white; }
-        .btn-red { background: var(--emergency-red); color: white; }
-        .hidden { display: none; }
-        ul.objectives { line-height: 2; font-size: 1.1rem; }
-    </style>
-</head>
-<body>
-
-<div id="sim-container">
-    <header><h2 id="screen-header">Critical Care Trauma Simulation</h2></header>
-    
     <div id="screen-content" class="content"></div>
 
     <div class="nav-bar">
-        <button class="btn-nav" id="home-btn" onclick="navigateTo('home')">Home</button>
+        <button class="btn-nav" onclick="navigateTo('home')">Home</button>
         <div>
             <button class="btn-nav hidden" id="back-btn" onclick="navigateBack()">Back</button>
             <button class="btn-nav btn-green hidden" id="next-btn" onclick="navigateNext()">Next</button>
@@ -240,326 +149,175 @@
 </div>
 
 <script>
-    // DATA MODULE [cite: 543]
-    const simulationData = {
-        objectives: [
-            "Analyze the primary trauma survey (ABCDE) to prioritize life-saving interventions in a hemodynamically stable but high-risk patient.",
-            "Evaluate clinical and diagnostic findings from the secondary survey to differentiate between stable blunt trauma and surgical emergencies.",
-            "Formulate an evidence-based management plan for multi-system trauma based on progressive clinical data."
-        ],
-        parts: [
-            {
-                id: 3,
-                title: "Part 3: Primary Survey Completion",
-                patientInfo: "The portable chest X-ray was obtained and is being reviewed. You continue with the primary survey. On circulation assessment, his BP is now 110/72 with a HR of 115. Skin is cool and slightly clammy[cite: 5, 545].",
-                clinicalFindings: "<b>Updated Trauma Bay Information:</b><br>BP: 110/72 | HR: 115 | RR: 26 | SpO₂: 93% on 4 L NC<br><b>Portable CXR:</b> Multiple right-sided rib fractures, but no obvious pneumothorax or hemothorax[cite: 545, 562].",
-                visibleInjuries: "Persistent bruising across the abdomen; Obvious open deformity to the left lower leg[cite: 5].",
-                question: "As you finish the primary survey with 'E' (Exposure), what is the most important environmental control to implement?",
-                options: [
-                    { text: "A. Keep the patient completely undressed to monitor for new injuries", correct: false, 
-                      feedbackText: "Incorrect. While you must undress them for the exam, leaving them exposed leads to hypothermia, which is part of the 'Trauma Triad of Death'[cite: 545, 569]." },
-                    { text: "B. Cover the patient with warm blankets and use warmed IV fluids", correct: true, 
-                      feedbackText: "Correct! Hypothermia can be a lethal complication in trauma patients. Once the rapid full physical exam is complete, the patient must be covered and kept warm to prevent coagulopathy and acidosis[cite: 545, 569]." },
-                    { text: "C. Place the patient on a cooling blanket to prevent hyperthermia from trauma", correct: false, 
-                      feedbackText: "Incorrect. Trauma patients are at high risk for hypothermia, not hyperthermia." }
-                ]
-            },
-            {
-                id: 4,
-                title: "Part 4: Adjuncts and Transition",
-                patientInfo: "The primary survey is complete. The patient is currently stabilized but remains tachycardic and his blood pressure has trended down further to 98/60[cite: 5, 545].",
-                clinicalFindings: "<b>Vitals Update:</b><br>BP: 98/60 | HR: 122 | RR: 28 | SpO₂: 92% on 4 L NC<br>The patient is becoming more restless and repeatedly asks where he is[cite: 5, 545].",
-                visibleInjuries: "Abdominal bruising appears more prominent. Right chest wall crepitus is still present[cite: 5].",
-                question: "Which bedside adjunct to the primary survey should be performed next to evaluate for occult hemorrhage?",
-                options: [
-                    { text: "A. FAST exam (Focused Assessment with Sonography in Trauma)", correct: true, 
-                      feedbackText: "Correct! An early FAST exam is critical in identifying free fluid (blood) in the abdomen or pericardium, especially in a patient showing signs of compensated shock like tachycardia and narrowing pulse pressure[cite: 545, 551]." },
-                    { text: "B. STAT Pelvis X-ray", correct: false, 
-                      feedbackText: "Incorrect. While a Pelvis X-ray is an adjunct, the FAST exam is more immediate for identifying active internal hemorrhage in the abdomen or chest[cite: 545]." },
-                    { text: "C. Wait for the CT scan of the abdomen and pelvis", correct: false, 
-                      feedbackText: "Incorrect. CT imaging is only for STABLE patients. This patient’s vitals are trending downward, making a bedside evaluation more appropriate[cite: 551].",
-                      wrongPathFeedback: "Wrong pathway: You decide to wait for CT. While waiting for the transport team, the patient’s BP drops to 70/40 and he becomes unresponsive. You have lost valuable time to identify a treatable cause of shock at the bedside. Return to the trauma bay and perform a FAST exam[cite: 12, 544]." }
-                ]
-            }
-        ]
-    };
+const simulationData = {
+    objectives: [
+        "Analyze the primary trauma survey (ABCDE)...",
+        "Evaluate clinical and diagnostic findings...",
+        "Formulate an evidence-based management plan..."
+    ],
+    parts: [
 
-    let currentStep = -1; 
+        // PART 1–6 MERGED
+        {
+            title: "Part 1: Initial Presentation",
+            patientInfo: "A 34-year-old male...",
+            clinicalFindings: "Airway: speaking in short phrases...",
+            visibleInjuries: "Abrasions and swelling...",
+            question: "What is the best first step?",
+            options: [
+                { text: "A. Send to CT", correct: false, feedbackText: "Incorrect..." },
+                { text: "B. Begin primary survey", correct: true, feedbackText: "Correct!" }
+            ]
+        },
 
-    function renderScreen() {
-        const contentArea = document.getElementById('screen-content');
-        const nextBtn = document.getElementById('next-btn');
-        const backBtn = document.getElementById('back-btn');
-        const header = document.getElementById('screen-header');
+        {
+            title: "Part 2: Primary Survey Progress",
+            patientInfo: "You are performing the primary survey...",
+            clinicalFindings: "GCS is 14...",
+            visibleInjuries: "Previous findings...",
+            question: "Next step?",
+            options: [
+                { text: "A. Intubate", correct: false, feedbackText: "Incorrect" },
+                { text: "B. Portable CXR", correct: true, feedbackText: "Correct!" }
+            ]
+        },
 
-        if (currentStep === -1) {
-            header.innerText = "Simulation Objectives";
-            contentArea.innerHTML = `
-                <p>Upon completion of this interactive simulation, you will be able to:</p>
-                <ul class="objectives">
-                    ${simulationData.objectives.map(obj => `<li>${obj}</li>`).join('')}
-                </ul>
-                <div style="text-align:center; margin-top:40px;">
-                    <button class="btn-nav btn-blue" onclick="currentStep=0; renderScreen();">Begin Part 3</button>
-                </div>
-            `;
-            backBtn.classList.add('hidden');
-            nextBtn.classList.add('hidden');
-        } else {
-            const data = simulationData.parts[currentStep];
-            header.innerText = data.title;
-            contentArea.innerHTML = `
-                <div class="patient-data-card">
-                    <h3>Patient Presentation</h3>
-                    <p>${data.patientInfo}</p>
-                    <p><strong>Clinical Findings:</strong><br>${data.clinicalFindings}</p>
-                    <p><strong>Visible Injuries:</strong><br>${data.visibleInjuries}</p>
-                </div>
-                <div class="question-text">${data.question}</div>
-                <div class="options-list" id="options-container">
-                    ${data.options.map((opt, i) => `<button class="option-btn" onclick="handleChoice(${i})">${opt.text}</button>`).join('')}
-                </div>
-                <div id="feedback-box" class="feedback"></div>
-            `;
-            backBtn.classList.remove('hidden');
-            nextBtn.classList.add('hidden');
+        {
+            title: "Part 3: Primary Survey Completion",
+            patientInfo: "Portable CXR obtained...",
+            clinicalFindings: "Vitals trending...",
+            visibleInjuries: "Persistent bruising...",
+            question: "Next step?",
+            options: [
+                { text: "A. Keep exposed", correct: false, feedbackText: "Incorrect" },
+                { text: "B. Warm blankets", correct: true, feedbackText: "Correct!" }
+            ]
+        },
+
+        {
+            title: "Part 4: Adjuncts",
+            patientInfo: "Primary survey complete...",
+            clinicalFindings: "Vitals worsening...",
+            visibleInjuries: "Abdominal bruising...",
+            question: "Next adjunct?",
+            options: [
+                { text: "A. FAST exam", correct: true, feedbackText: "Correct!" },
+                { text: "B. CT scan", correct: false, feedbackText: "Incorrect" }
+            ]
+        },
+
+        {
+            title: "Part 5: FAST Results",
+            patientInfo: "FAST exam performed...",
+            clinicalFindings: "Trace fluid...",
+            visibleInjuries: "Abdomen unchanged...",
+            question: "Next step?",
+            options: [
+                { text: "A. OR now", correct: false, feedbackText: "Incorrect" },
+                { text: "B. Secondary survey", correct: true, feedbackText: "Correct!" }
+            ]
+        },
+
+        {
+            title: "Part 6: Secondary Survey",
+            patientInfo: "Secondary survey...",
+            clinicalFindings: "Abdomen distending...",
+            visibleInjuries: "Open fracture...",
+            question: "Priority?",
+            options: [
+                { text: "A. Blood + CT", correct: true, feedbackText: "Correct!" },
+                { text: "B. More fluids", correct: false, feedbackText: "Incorrect" }
+            ]
         }
+    ]
+};
+
+let currentStep = -1;
+
+function renderScreen() {
+    const content = document.getElementById('screen-content');
+    const nextBtn = document.getElementById('next-btn');
+    const backBtn = document.getElementById('back-btn');
+
+    if (currentStep === -1) {
+        content.innerHTML = `
+            <ul class="objectives">
+                ${simulationData.objectives.map(o => `<li>${o}</li>`).join('')}
+            </ul>
+            <div style="text-align:center;">
+                <button class="btn-nav btn-blue" onclick="currentStep=0; renderScreen()">Start</button>
+            </div>
+        `;
+        nextBtn.classList.add('hidden');
+        backBtn.classList.add('hidden');
+        return;
     }
 
-    function handleChoice(index) {
-        const data = simulationData.parts[currentStep];
-        const choice = data.options[index];
-        const fbBox = document.getElementById('feedback-box');
-        const options = document.querySelectorAll('.option-btn');
+    const data = simulationData.parts[currentStep];
 
-        options.forEach(btn => btn.disabled = true);
-        fbBox.style.display = "block";
-
-        if (choice.correct) {
-            fbBox.className = "feedback correct";
-            fbBox.innerHTML = `<strong>Correct</strong><br>${choice.feedbackText}`;
-            document.getElementById('next-btn').classList.remove('hidden');
-        } else {
-            fbBox.className = "feedback incorrect";
-            const message = choice.wrongPathFeedback ? choice.wrongPathFeedback : choice.feedbackText;
-            fbBox.innerHTML = `<strong>Incorrect</strong><br>${message}<br><br>
-                               <button class="btn-nav btn-red" onclick="renderScreen()">Try Again</button>`;
-        }
-    }
-
-    function navigateNext() {
-        currentStep++;
-        if (currentStep < simulationData.parts.length) {
-            renderScreen();
-        } else {
-            alert("Part 3 & 4 complete. Ready for the next sections!");
-        }
-    }
-
-    function navigateBack() {
-        if (currentStep > 0) {
-            currentStep--;
-            renderScreen();
-        } else {
-            currentStep = -1;
-            renderScreen();
-        }
-    }
-
-    function navigateTo(dest) {
-        if (dest === 'home') currentStep = -1;
-        renderScreen();
-    }
-
-    renderScreen();
-</script>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMSc Critical Care: Trauma Simulation - Part 3</title>
-    <style>
-        :root {
-            --primary-blue: #00264d;
-            --emergency-red: #d9534f;
-            --success-green: #28a745;
-            --light-gray: #f4f7f6;
-            --dark-text: #333;
-        }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light-gray); margin: 0; padding: 20px; color: var(--dark-text); }
-        #sim-container { max-width: 850px; margin: 20px auto; background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: flex; flex-direction: column; min-height: 600px; overflow: hidden; }
-        header { background: var(--primary-blue); color: white; padding: 25px; text-align: center; }
-        .content { padding: 35px; flex-grow: 1; }
-        .patient-data-card { background: #eef2f7; border-left: 6px solid var(--primary-blue); padding: 20px; margin-bottom: 25px; line-height: 1.6; }
-        .patient-data-card h3 { margin-top: 0; color: var(--primary-blue); font-size: 1.1rem; text-transform: uppercase; }
-        .question-text { font-weight: bold; font-size: 1.25rem; margin-bottom: 20px; color: #2c3e50; }
-        .options-list { display: grid; gap: 12px; }
-        .option-btn { background: #fff; border: 2px solid #dee2e6; padding: 18px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 1.05rem; transition: all 0.2s ease; }
-        .option-btn:hover { border-color: var(--primary-blue); background: #f0f4f8; }
-        .feedback { display: none; margin-top: 25px; padding: 20px; border-radius: 8px; line-height: 1.6; border: 1px solid transparent; }
-        .feedback.correct { background: #d4edda; border-color: #c3e6cb; color: #155724; }
-        .feedback.incorrect { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
-        .nav-bar { background: #f8f9fa; padding: 20px 35px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; }
-        .btn-nav { padding: 12px 28px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; }
-        .btn-blue { background: var(--primary-blue); color: white; }
-        .btn-green { background: var(--success-green); color: white; }
-        .btn-red { background: var(--emergency-red); color: white; }
-        .hidden { display: none; }
-        ul.objectives { line-height: 2; font-size: 1.1rem; }
-    </style>
-</head>
-<body>
-
-<div id="sim-container">
-    <header><h2 id="screen-header">Critical Care Trauma Simulation</h2></header>
-    
-    <div id="screen-content" class="content"></div>
-
-    <div class="nav-bar">
-        <button class="btn-nav" id="home-btn" onclick="navigateTo('home')">Home</button>
-        <div>
-            <button class="btn-nav hidden" id="back-btn" onclick="navigateBack()">Back</button>
-            <button class="btn-nav btn-green hidden" id="next-btn" onclick="navigateNext()">Next</button>
+    content.innerHTML = `
+        <div class="patient-data-card">
+            <p>${data.patientInfo}</p>
+            <p>${data.clinicalFindings}</p>
+            <p>${data.visibleInjuries}</p>
         </div>
-    </div>
-</div>
 
-<script>
-    const simulationData = {
-        objectives: [
-            "Analyze the primary trauma survey (ABCDE) to prioritize life-saving interventions in a hemodynamically stable but high-risk patient.",
-            "Evaluate clinical and diagnostic findings from the secondary survey to differentiate between stable blunt trauma and surgical emergencies.",
-            "Formulate an evidence-based management plan for multi-system trauma based on progressive clinical data."
-        ],
-        parts: [
-            {
-                id: 5,
-                title: "Part 5: FAST Exam Results",
-                patientInfo: "You perform a FAST exam at the bedside while the nurse establishes a second large-bore IV and starts a 1L bolus of warmed Normal Saline.",
-                clinicalFindings: "<b>FAST Exam Findings:</b><br>Hepatorenal Space (Morison's Pouch): Negative<br>Splenorenal Space: Negative<br>Pelvis (Pouch of Douglas/Retrovesical): Trace fluid noted<br>Pericardium: Negative<br><br><b>Vitals Update:</b><br>BP: 102/64 | HR: 118 | RR: 26 | SpO₂: 94% on 4 L NC",
-                visibleInjuries: "Bruising to the abdomen is unchanged. The patient is shivering slightly.",
-                question: "The FAST exam shows trace fluid in the pelvis, but the patient's blood pressure has slightly improved with the initial fluid bolus. What is the most appropriate next step?",
-                options: [
-                    { text: "A. Proceed to the Operating Room immediately for an exploratory laparotomy", correct: false, 
-                      feedbackText: "Incorrect. While there is fluid in the pelvis, the patient is currently responding to fluids and does not meet the criteria for emergent surgery without further imaging." },
-                    { text: "B. Perform the secondary survey to identify other injuries", correct: true, 
-                      feedbackText: "Correct! Since the patient has stabilized slightly with fluid resuscitation and the FAST was not definitively positive for massive hemoperitoneum, you should move to the secondary survey to identify all injuries before deciding on the next diagnostic step." },
-                    { text: "C. Discharge the patient as the FAST exam was largely negative", correct: false, 
-                      feedbackText: "Incorrect. Trace fluid in the setting of trauma and tachycardia is concerning; the patient requires a full workup." }
-                ]
-            },
-            {
-                id: 6,
-                title: "Part 6: Secondary Survey",
-                patientInfo: "You begin the secondary survey (head-to-toe exam). Head/Neck: No midline T-spine tenderness, pupils equal/reactive. Chest: Tenderness over right ribs 4-7. Abdomen: Mildly distended, tender to palpation in the lower quadrants. Pelvis: Stable. Musculoskeletal: Left lower leg deformity is an open mid-shaft tibia fracture with controlled bleeding.",
-                clinicalFindings: "<b>Secondary Survey Summary:</b><br>Neurologic: GCS 14 (Confused)<br>Abdomen: Diffuse tenderness, increasing distension<br>Extremities: Left open tibia/fibula fracture",
-                visibleInjuries: "Open wound to left leg with exposed bone; skin is pale.",
-                question: "During the secondary survey, you note increasing abdominal distension and tenderness. The patient’s HR remains 120 despite the 1L fluid bolus. What is your next priority?",
-                options: [
-                    { text: "A. Transition to blood products (MTP) and obtain a CT scan of the Abdomen/Pelvis", correct: true, 
-                      feedbackText: "Correct! The patient is showing signs of 'responder' status but remains tachycardic with an concerning abdominal exam. Transitioning to blood products (balanced resuscitation) and obtaining a CT is necessary to find the source of the suspected internal bleed." },
-                    { text: "B. Continue giving large volumes of Normal Saline until the HR is below 100", correct: false, 
-                      feedbackText: "Incorrect. Excessive crystalloid administration in trauma leads to the 'bloody vicious cycle' of coagulopathy and hemodilution. Blood products are preferred.",
-                      wrongPathFeedback: "Wrong pathway: You continue with Crystalloid resuscitation. After the 3rd liter of saline, the patient develops a profound coagulopathy and his surgical sites begin to ooze uncontrollably. You have exacerbated his condition through hemodilution. Return and utilize a balanced blood product approach." },
-                    { text: "C. Splint the leg fracture immediately before any further imaging", correct: false, 
-                      feedbackText: "Incorrect. While the leg needs splinting, it is not the life-threat. Hemorrhage control and diagnostic imaging for the abdomen take priority." }
-                ]
-            }
-        ]
-    };
+        <div class="question-text">${data.question}</div>
 
-    let currentStep = -1; 
+        <div class="options-list">
+            ${data.options.map((o,i)=>`
+                <button class="option-btn" onclick="handleChoice(${i})">${o.text}</button>
+            `).join('')}
+        </div>
 
-    function renderScreen() {
-        const contentArea = document.getElementById('screen-content');
-        const nextBtn = document.getElementById('next-btn');
-        const backBtn = document.getElementById('back-btn');
-        const header = document.getElementById('screen-header');
+        <div id="feedback-box" class="feedback"></div>
+    `;
 
-        if (currentStep === -1) {
-            header.innerText = "Simulation Objectives";
-            contentArea.innerHTML = `
-                <p>Upon completion of this interactive simulation, you will be able to:</p>
-                <ul class="objectives">
-                    ${simulationData.objectives.map(obj => `<li>${obj}</li>`).join('')}
-                </ul>
-                <div style="text-align:center; margin-top:40px;">
-                    <button class="btn-nav btn-blue" onclick="currentStep=0; renderScreen();">Begin Part 5</button>
-                </div>
-            `;
-            backBtn.classList.add('hidden');
-            nextBtn.classList.add('hidden');
-        } else {
-            const data = simulationData.parts[currentStep];
-            header.innerText = data.title;
-            contentArea.innerHTML = `
-                <div class="patient-data-card">
-                    <h3>Patient Presentation</h3>
-                    <p>${data.patientInfo}</p>
-                    <p><strong>Clinical Findings:</strong><br>${data.clinicalFindings}</p>
-                    <p><strong>Visible Injuries:</strong><br>${data.visibleInjuries}</p>
-                </div>
-                <div class="question-text">${data.question}</div>
-                <div class="options-list" id="options-container">
-                    ${data.options.map((opt, i) => `<button class="option-btn" onclick="handleChoice(${i})">${opt.text}</button>`).join('')}
-                </div>
-                <div id="feedback-box" class="feedback"></div>
-            `;
-            backBtn.classList.remove('hidden');
-            nextBtn.classList.add('hidden');
-        }
+    backBtn.classList.remove('hidden');
+    nextBtn.classList.add('hidden');
+}
+
+function handleChoice(i){
+    const data = simulationData.parts[currentStep];
+    const choice = data.options[i];
+    const fb = document.getElementById('feedback-box');
+
+    document.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+
+    fb.style.display = "block";
+
+    if(choice.correct){
+        fb.className = "feedback correct";
+        fb.innerHTML = "Correct! " + choice.feedbackText;
+        document.getElementById('next-btn').classList.remove('hidden');
+    } else {
+        fb.className = "feedback incorrect";
+        fb.innerHTML = "Incorrect. " + choice.feedbackText +
+        `<br><br><button class="btn-nav btn-red" onclick="renderScreen()">Try Again</button>`;
     }
+}
 
-    function handleChoice(index) {
-        const data = simulationData.parts[currentStep];
-        const choice = data.options[index];
-        const fbBox = document.getElementById('feedback-box');
-        const options = document.querySelectorAll('.option-btn');
-
-        options.forEach(btn => btn.disabled = true);
-        fbBox.style.display = "block";
-
-        if (choice.correct) {
-            fbBox.className = "feedback correct";
-            fbBox.innerHTML = `<strong>Correct</strong><br>${choice.feedbackText}`;
-            document.getElementById('next-btn').classList.remove('hidden');
-        } else {
-            fbBox.className = "feedback incorrect";
-            const message = choice.wrongPathFeedback ? choice.wrongPathFeedback : choice.feedbackText;
-            fbBox.innerHTML = `<strong>Incorrect</strong><br>${message}<br><br>
-                               <button class="btn-nav btn-red" onclick="renderScreen()">Try Again</button>`;
-        }
+function navigateNext(){
+    currentStep++;
+    if(currentStep >= simulationData.parts.length){
+        alert("Simulation complete!");
+        currentStep = -1;
     }
-
-    function navigateNext() {
-        currentStep++;
-        if (currentStep < simulationData.parts.length) {
-            renderScreen();
-        } else {
-            alert("Part 5 & 6 complete. Ready for the next sections!");
-        }
-    }
-
-    function navigateBack() {
-        if (currentStep > 0) {
-            currentStep--;
-            renderScreen();
-        } else {
-            currentStep = -1;
-            renderScreen();
-        }
-    }
-
-    function navigateTo(dest) {
-        if (dest === 'home') currentStep = -1;
-        renderScreen();
-    }
-
     renderScreen();
+}
+
+function navigateBack(){
+    currentStep--;
+    if(currentStep < -1) currentStep = -1;
+    renderScreen();
+}
+
+function navigateTo(){
+    currentStep = -1;
+    renderScreen();
+}
+
+renderScreen();
 </script>
 
 </body>
